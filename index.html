@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>for u 💌</title>
+
+  <!-- CUTER FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+      font-family: "Fredoka", Arial, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg, #ffd9eb, #f1ddff, #fff1d9);
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      overflow:hidden;
+      position:relative;
+    }
+
+    /* FLOATING HEARTS BACKGROUND */
+    .floating-hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:0;
+    }
+
+    .floating-heart{
+      position:absolute;
+      bottom:-60px;
+      font-size:18px;
+      opacity:0.75;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 0 6px rgba(255,255,255,0.5));
+    }
+
+    @keyframes floatUp{
+      0%{
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity:0;
+      }
+      10%{
+        opacity:0.8;
+      }
+      80%{
+        opacity:0.8;
+      }
+      100%{
+        transform: translateY(-120vh) translateX(25px) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    .container{
+      width:750px;
+      max-width:95%;
+      background: rgba(255, 249, 252, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border:2px solid #ffd0e4;
+      border-radius:26px;
+      box-shadow:
+        0 18px 40px rgba(255, 143, 190, 0.18),
+        0 12px 30px rgba(0,0,0,0.10);
+      padding:25px;
+      position:relative;
+      z-index:2;
+    }
+
+    .topdots{
+      display:flex;
+      gap:8px;
+      margin-bottom:15px;
+    }
+
+    .dot{
+      width:12px;
+      height:12px;
+      border-radius:50%;
+      box-shadow: 0 0 10px rgba(255,255,255,0.7);
+    }
+
+    .d1{ background:#ff9fc8; }
+    .d2{ background:#ffd66d; }
+    .d3{ background:#9fd9ff; }
+
+    h1,h2{
+      text-align:center;
+      color:#8a4fa3;
+      margin-bottom:10px;
+      letter-spacing:0.3px;
+    }
+
+    h1{
+      font-size:clamp(1.6rem, 3vw, 2.3rem);
+    }
+
+    h2{
+      font-size:clamp(1.35rem, 2.5vw, 1.9rem);
+    }
+
+    p{
+      text-align:center;
+      color:#7d6592;
+      margin-bottom:15px;
+      line-height:1.5;
+    }
+
+    .hearts{
+      text-align:center;
+      font-size:22px;
+      margin-bottom:10px;
+      color:#ff7fb5;
+      text-shadow:0 0 10px rgba(255,143,190,0.35);
+    }
+
+    .page{
+      display:none;
+      animation: fade 0.35s ease;
+    }
+
+    .page.active{
+      display:block;
+    }
+
+    @keyframes fade{
+      from{
+        opacity:0;
+        transform:translateY(8px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .options{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:15px;
+      margin-top:20px;
+    }
+
+    .card{
+      background: rgba(255,255,255,0.95);
+      border:2px solid #f2d1e4;
+      border-radius:20px;
+      padding:18px;
+      text-align:center;
+      cursor:pointer;
+      color:#7d5c95;
+      font-size:18px;
+      transition:0.25s ease;
+      box-shadow:0 8px 16px rgba(0,0,0,0.05);
+      user-select:none;
+    }
+
+    .card:hover{
+      transform:translateY(-4px) scale(1.03);
+      background:#fff1f8;
+      box-shadow:0 10px 22px rgba(255, 143, 190, 0.18);
+      border-color:#ffb8d4;
+    }
+
+    .card.selected{
+      border-color:#ff8ebe;
+      background:#ffeaf4;
+      transform:scale(1.02);
+      box-shadow:0 10px 24px rgba(255, 143, 190, 0.22);
+    }
+
+    /* PRETTIER GLOWING BUTTONS */
+    .btn{
+      border:none;
+      border-radius:999px;
+      padding:14px 24px;
+      font-size:17px;
+      cursor:pointer;
+      display:block;
+      margin:20px auto 0;
+      transition:0.25s ease;
+      font-weight:600;
+      letter-spacing:0.2px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+    }
+
+    .btn:hover{
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .pink{
+      background: linear-gradient(135deg, #ff8fbe, #ff74b1);
+      color:white;
+      box-shadow:
+        0 10px 22px rgba(255, 120, 177, 0.35),
+        0 0 18px rgba(255, 143, 190, 0.18);
+    }
+
+    .pink:hover{
+      box-shadow:
+        0 12px 26px rgba(255, 120, 177, 0.42),
+        0 0 24px rgba(255, 143, 190, 0.28);
+    }
+
+    .purple{
+      background: linear-gradient(135deg, #caa3ff, #b98cff);
+      color:white;
+      box-shadow:
+        0 10px 22px rgba(185, 140, 255, 0.35),
+        0 0 18px rgba(202, 163, 255, 0.18);
+    }
+
+    .purple:hover{
+      box-shadow:
+        0 12px 26px rgba(185, 140, 255, 0.42),
+        0 0 24px rgba(202, 163, 255, 0.28);
+    }
+
+    .whitebox{
+      background: rgba(255,255,255,0.94);
+      border:2px solid #f2d1e4;
+      border-radius:20px;
+      padding:20px;
+      margin-top:20px;
+      color:#7d5c95;
+      line-height:1.8;
+      box-shadow:0 8px 18px rgba(0,0,0,0.05);
+    }
+
+    .bigemoji{
+      font-size:50px;
+      text-align:center;
+      margin-bottom:10px;
+    }
+
+    .finaltext{
+      font-size:22px;
+      font-weight:bold;
+      color:#8a4fa3;
+      margin-top:10px;
+    }
+
+    .choice-area{
+      margin-top:25px;
+      position:relative;
+      height:120px;
+    }
+
+    .yesNoWrap{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      margin-top:20px;
+      position:relative;
+      height:80px;
+      align-items:center;
+    }
+
+    .yesBtn, .noBtn{
+      border:none;
+      border-radius:999px;
+      padding:14px 24px;
+      font-size:18px;
+      cursor:pointer;
+      position:relative;
+      font-weight:600;
+      transition:0.2s ease;
+    }
+
+    .yesBtn{
+      background: linear-gradient(135deg, #ff8fbe, #ff74b1);
+      color:white;
+      box-shadow:
+        0 10px 22px rgba(255, 120, 177, 0.35),
+        0 0 18px rgba(255, 143, 190, 0.18);
+    }
+
+    .yesBtn:hover{
+      transform: translateY(-2px) scale(1.03);
+      box-shadow:
+        0 12px 26px rgba(255, 120, 177, 0.42),
+        0 0 24px rgba(255, 143, 190, 0.28);
+    }
+
+    .noBtn{
+      background: linear-gradient(135deg, #d7b7ff, #c59aff);
+      color:white;
+      box-shadow:
+        0 10px 22px rgba(197, 154, 255, 0.28),
+        0 0 16px rgba(215, 183, 255, 0.18);
+    }
+
+    .success{
+      text-align:center;
+      padding:15px 10px;
+    }
+
+    .tiny{
+      font-size:14px;
+      color:#a88bbf;
+      margin-top:10px;
+    }
+
+    .nameTag{
+      background:linear-gradient(135deg, #fff1f8, #fff7fd);
+      color:#9a62b3;
+      display:inline-block;
+      padding:8px 16px;
+      border-radius:999px;
+      font-size:14px;
+      margin:0 auto 12px;
+      text-align:center;
+      border:1px solid #ffd8ea;
+      box-shadow:0 6px 14px rgba(255, 143, 190, 0.08);
+    }
+
+    .nameWrap{
+      text-align:center;
+    }
+
+    /* TYPING EFFECT SPACE SO PAGE DOESNT JUMP */
+    #typedHearts,
+    #typedTitle,
+    #typedSubtext{
+      min-height:30px;
+    }
+
+    #finalPageMsg{
+      min-height:45px;
+    }
+
+    @media(max-width:600px){
+      .options{
+        grid-template-columns:1fr;
+      }
+
+      .container{
+        padding:18px;
+      }
+
+      .yesNoWrap{
+        flex-direction:column;
+        height:130px;
+      }
+
+      .choice-area{
+        height:160px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FLOATING HEARTS -->
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <div class="container">
+    <div class="topdots">
+      <div class="dot d1"></div>
+      <div class="dot d2"></div>
+      <div class="dot d3"></div>
+    </div>
+
+    <!-- PAGE 1 -->
+    <div class="page active" id="page1">
+      <div class="hearts">I LIKE U!!!</div>
+      <div class="nameWrap">
+        <div class="nameTag">made for <span id="crushNameTop">you</span> 💕</div>
+      </div>
+      <h1>Exclusive Date Reservation System</h1>
+      <p>would you like to go out with me? hehe</p>
+
+      <div class="options">
+        <div class="card" onclick="pickDate(this, 'ice cream date 🍦')">ice cream date 🍦</div>
+        <div class="card" onclick="pickDate(this, 'walk + yap session 🚶💬')">walk and yap session</div>
+        <div class="card" onclick="pickDate(this, 'coffee date ☕')">coffee date ☕</div>
+      </div>
+
+      <button class="btn pink" onclick="goToDetails()">continue 💕</button>
+      <p class="tiny">pick one !!!!!!</p>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page" id="page2">
+      <div class="hearts">pookie fr!!</div>
+      <h2 id="dateTitle">your choice 💖</h2>
+
+      <div class="whitebox">
+        <div class="bigemoji" id="dateEmoji">🍦</div>
+        <div id="dateInfo" style="text-align:center;"></div>
+      </div>
+
+      <button class="btn pink" onclick="confirmDate()">sounds good hehe 💕</button>
+      <button class="btn purple" onclick="goBack()">back hehe</button>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page" id="page3">
+      <div class="hearts">hehehe</div>
+      <h2>Reservation confirmed!!!</h2>
+      <p class="finaltext" id="finalMsg">sooo... now u kinda have to go with me 😌</p>
+
+      <div class="choice-area">
+        <p style="margin-top:10px;">will you actually go with me tho? 👀</p>
+
+        <div class="yesNoWrap" id="btnArea">
+          <button class="yesBtn" onclick="sayYes()">YES OFC 💖</button>
+          <button class="noBtn" id="noBtn">no 😐 better not click me</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 4 -->
+    <div class="page" id="page4">
+      <div class="success">
+        <div class="hearts" id="typedHearts"></div>
+        <h2 id="typedTitle"></h2>
+        <p class="finaltext" id="finalPageMsg"></p>
+        <p id="typedSubtext"></p>
+        <button class="btn pink" id="restartBtn" onclick="restart()" style="display:none;">
+          do it again because ur cute hehe
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MUSIC FILES -->
+  <audio id="iceCreamSong" src="d4vd - Feel It (Lyrics).mp3"></audio>
+  <audio id="walkSong" src="Ed Sheeran - Perfect.mp3"></audio>
+  <audio id="coffeeSong" src="Powfu - death bed (coffee for your head) (Lyrics) ft. beabadoobee.mp3"></audio>
+  
+  <script>
+    // change this to their name
+    let crushName = "ananya";
+    document.getElementById("crushNameTop").innerText = crushName;
+
+    let chosenDate = "";
+
+    const noBtn = document.getElementById("noBtn");
+    const btnArea = document.getElementById("btnArea");
+
+    const iceCreamSong = document.getElementById("iceCreamSong");
+    const walkSong = document.getElementById("walkSong");
+    const coffeeSong = document.getElementById("coffeeSong");
+
+    function showPage(pageId){
+      let pages = document.querySelectorAll(".page");
+      pages.forEach(page => page.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+    }
+
+    function stopAllSongs(){
+      iceCreamSong.pause();
+      walkSong.pause();
+      coffeeSong.pause();
+
+      iceCreamSong.currentTime = 0;
+      walkSong.currentTime = 0;
+      coffeeSong.currentTime = 0;
+    }
+
+    function pickDate(card, date){
+      chosenDate = date;
+
+      let allCards = document.querySelectorAll(".card");
+      allCards.forEach(c => c.classList.remove("selected"));
+
+      card.classList.add("selected");
+
+      // play different music for each option
+      stopAllSongs();
+
+      if(date.includes("ice cream")){
+        iceCreamSong.play().catch(() => {});
+      }
+      else if(date.includes("walk")){
+        walkSong.play().catch(() => {});
+      }
+      else if(date.includes("coffee")){
+        coffeeSong.play().catch(() => {});
+      }
+    }
+
+    function goToDetails(){
+      if(chosenDate === ""){
+        alert("pick a date");
+        return;
+      }
+
+      let info = "";
+      let emoji = "💖";
+
+      if(chosenDate.includes("ice cream")){
+        emoji = "🍦";
+        info = `
+          <b>good choice hehe</b><br><br>
+          📍 meet at an ice cream place nearby or at assets<br>
+          💬 plan: eat ice cream, talk a lot, and js be ourselves
+        `;
+      }
+      else if(chosenDate.includes("walk")){
+        emoji = "🚶💬";
+        info = `
+          <b>peakkkkkk choice tbh</b><br><br>
+          📍 somewhere nice with good weather<br>
+          💬 plan: walk around and yap for way too long until we forget the time
+          <br>or we could sit somewhere and talk too, whatever we feel like hehe
+        `;
+      }
+      else if(chosenDate.includes("coffee")){
+        emoji = "☕";
+        info = `
+          <b>cuz u love coffee</b><br><br>
+          📍 meet at assets<br>
+          💬 plan: drinks, talking, and being goofy obvi duh hehe ur cute
+        `;
+      }
+
+      document.getElementById("dateTitle").innerText = chosenDate;
+      document.getElementById("dateEmoji").innerText = emoji;
+      document.getElementById("dateInfo").innerHTML = info;
+
+      showPage("page2");
+    }
+
+    function goBack(){
+      showPage("page1");
+    }
+
+    function confirmDate(){
+      document.getElementById("finalMsg").innerText =
+        "reservation confirmed for " + chosenDate + " lowkey no backing out now";
+
+      showPage("page3");
+
+      // reset no button position
+      noBtn.style.position = "relative";
+      noBtn.style.left = "0px";
+      noBtn.style.top = "0px";
+    }
+
+    // make no button run away lol
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+
+    function moveNoButton(){
+      let areaWidth = btnArea.offsetWidth;
+      let areaHeight = btnArea.offsetHeight;
+
+      let maxX = areaWidth - noBtn.offsetWidth - 10;
+      let maxY = areaHeight - noBtn.offsetHeight - 10;
+
+      let randomX = Math.max(0, Math.floor(Math.random() * maxX));
+      let randomY = Math.max(0, Math.floor(Math.random() * maxY));
+
+      noBtn.style.position = "absolute";
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    }
+
+    // TYPING EFFECT FUNCTIONS
+    function typeText(elementId, text, speed, callback){
+      const element = document.getElementById(elementId);
+      element.innerText = "";
+      let i = 0;
+
+      function typing(){
+        if(i < text.length){
+          element.innerText += text.charAt(i);
+          i++;
+          setTimeout(typing, speed);
+        } else {
+          if(callback) callback();
+        }
+      }
+
+      typing();
+    }
+
+    function playFinalTypingSequence(){
+      document.getElementById("restartBtn").style.display = "none";
+
+      typeText("typedHearts", "lesssssssgooooooo", 65, function(){
+        typeText("typedTitle", "I KNEW ITTTT !!!!", 65, function(){
+          typeText("finalPageMsg", "see you soon " + crushName + " 😚💖", 60, function(){
+            typeText("typedSubtext", "you literally just made my day btw hehe", 40, function(){
+              document.getElementById("restartBtn").style.display = "block";
+            });
+          });
+        });
+      });
+    }
+
+    function sayYes(){
+      showPage("page4");
+      makeConfetti();
+      playFinalTypingSequence();
+    }
+
+    function restart(){
+      chosenDate = "";
+      let allCards = document.querySelectorAll(".card");
+      allCards.forEach(c => c.classList.remove("selected"));
+
+      stopAllSongs();
+      showPage("page1");
+    }
+
+    // cute little confetti
+    function makeConfetti(){
+      let emojis = ["💖","✨","💗","💜","💕"];
+
+      for(let i = 0; i < 22; i++){
+        let piece = document.createElement("div");
+        piece.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+        piece.style.position = "fixed";
+        piece.style.left = Math.random() * window.innerWidth + "px";
+        piece.style.top = "-20px";
+        piece.style.fontSize = (18 + Math.random() * 18) + "px";
+        piece.style.zIndex = "9999";
+        piece.style.pointerEvents = "none";
+        piece.style.transition = "transform 2.2s linear, opacity 2.2s ease";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+          piece.style.transform = `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 720}deg)`;
+          piece.style.opacity = "0";
+        }, 50);
+
+        setTimeout(() => {
+          piece.remove();
+        }, 2300);
+      }
+    }
+
+    // FLOATING HEARTS GENERATOR
+    function createFloatingHearts(){
+      const heartContainer = document.getElementById("floatingHearts");
+      const hearts = ["💖", "💕", "💗", "💜", "✨"];
+
+      for(let i = 0; i < 18; i++){
+        let heart = document.createElement("div");
+        heart.classList.add("floating-heart");
+        heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (14 + Math.random() * 16) + "px";
+        heart.style.animationDuration = (8 + Math.random() * 8) + "s";
+        heart.style.animationDelay = (Math.random() * 8) + "s";
+
+        heartContainer.appendChild(heart);
+      }
+    }
+
+    createFloatingHearts();
+  </script>
+
+</body>
+</html>
